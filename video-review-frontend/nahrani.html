@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nahrát video – Video Review</title>
+    <meta name="description" content="Nahrajte videozáznam, vytvořte místnost a pošlete odkaz ostatním. Podporujeme MP4, WebM, MOV, MKV a AVI do velikosti 2 GB.">
+    <meta name="theme-color" content="#082f23">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/upload.css">
+</head>
+<body>
+<a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+<header class="site-header on-dark">
+    <div class="container container--wide site-header__inner">
+        <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="36" height="36">Video Review</a>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-button"><span class="visually-hidden">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></label>
+        <nav class="site-nav" aria-label="Hlavní navigace">
+            <ul>
+                <li><a href="index.html">Úvod</a></li>
+                <li><a href="nahrani.html" aria-current="page">Nahrát video</a></li>
+                <li><a href="mistnost.html">Ukázka místnosti</a></li>
+                <li><a href="cenik.html">Ceník</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="obsah">
+    <section class="section section--paper" aria-labelledby="upload-title">
+        <div class="container">
+            <header class="page-head">
+                <h1 id="upload-title">Nahrát video</h1>
+                <p class="lead">Vyberte záznam, pojmenujte ho a vytvořte místnost. Odkaz pak stačí poslat ostatním.</p>
+            </header>
+
+            <div class="upload__layout">
+                <form class="upload__form" action="#" method="post" enctype="multipart/form-data">
+                    <div class="field">
+                        <label for="video-file">Soubor s videem</label>
+                        <label class="dropzone" for="video-file">
+                            <svg class="dropzone__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                                <rect x="6" y="12" width="52" height="38" rx="5" fill="none" stroke="currentColor" stroke-width="3"/>
+                                <path d="M27 23L41 31L27 39Z" fill="currentColor"/>
+                                <path d="M20 58H44" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+                            </svg>
+                            <span class="dropzone__title">Vyberte soubor s videem</span>
+                            <span class="hint">MP4, WebM, MOV, MKV nebo AVI, nejvýše 2&nbsp;GB</span>
+                            <input type="file" id="video-file" name="video" accept="video/*,.mkv,.mov,.avi" required>
+                        </label>
+                    </div>
+
+                    <div class="field">
+                        <label for="video-title">Název záznamu</label>
+                        <input class="input" type="text" id="video-title" name="title" maxlength="120" autocomplete="off" aria-describedby="video-title-hint" placeholder="Například Finále, 2. poločas">
+                        <p class="hint" id="video-title-hint">Uvidí ho všichni v místnosti. Když pole nevyplníte, použije se název souboru.</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="video-kind">Druh záznamu</label>
+                        <select class="select" id="video-kind" name="kind">
+                            <option value="">Nevybráno</option>
+                            <optgroup label="Míčové sporty">
+                                <option value="fotbal">Fotbal</option>
+                                <option value="basketbal">Basketbal</option>
+                                <option value="hazena">Házená</option>
+                                <option value="florbal">Florbal</option>
+                            </optgroup>
+                            <optgroup label="Ostatní">
+                                <option value="esport">Záznam z hry</option>
+                                <option value="jine">Jiné</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <fieldset class="field">
+                        <legend>Jak dlouho místnost uchovat</legend>
+                        <div class="choices">
+                            <label class="choice"><input type="radio" name="retention" value="7" checked>7 dní</label>
+                            <label class="choice"><input type="radio" name="retention" value="30">30 dní</label>
+                            <label class="choice"><input type="radio" name="retention" value="0">Bez omezení</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="checks">
+                        <label class="choice"><input type="checkbox" name="convert" value="1" checked>Převést na MP4 pro plynulé přetáčení (doporučeno)</label>
+                        <label class="choice"><input type="checkbox" name="rights" value="1" required>Potvrzuji, že mám právo toto video sdílet s lidmi v místnosti.</label>
+                    </div>
+
+                    <div class="upload__actions">
+                        <button class="btn" type="submit">Nahrát a vytvořit místnost</button>
+                        <a class="btn btn--ghost" href="index.html">Zrušit</a>
+                    </div>
+                </form>
+
+                <div class="upload__side">
+                    <section class="panel panel--pitch on-dark" aria-labelledby="po-nahrani">
+                        <h2 id="po-nahrani">Co se stane po nahrání</h2>
+                        <ol class="after">
+                            <li>
+                                <h3>Video se nahraje</h3>
+                                <p>Průběh uvidíte přímo na stránce. Nahrávání nezavírejte.</p>
+                            </li>
+                            <li>
+                                <h3>Převede se na MP4</h3>
+                                <p>Díky tomu půjde video plynule přetáčet na každém zařízení.</p>
+                            </li>
+                            <li>
+                                <h3>Místnost je hotová</h3>
+                                <p>Zkopírujete odkaz a pošlete ho ostatním. Registrace není potřeba.</p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="panel" aria-labelledby="stav-nahravani">
+                        <h2 id="stav-nahravani">Stav nahrávání</h2>
+                        <p class="status__file">finale-2-polocas.mp4</p>
+                        <label class="visually-hidden" for="upload-progress">Průběh nahrávání</label>
+                        <progress id="upload-progress" max="100" value="64">64 %</progress>
+                        <p class="hint">Nahráno 1,2&nbsp;GB z 1,9&nbsp;GB. Zbývají asi 2&nbsp;minuty.</p>
+                    </section>
+
+                    <section class="panel" aria-labelledby="formaty">
+                        <h2 id="formaty">Podporované formáty</h2>
+                        <dl class="formats">
+                            <div>
+                                <dt>MP4, WebM</dt>
+                                <dd>Fungují ve všech prohlížečích.</dd>
+                            </div>
+                            <div>
+                                <dt>MOV, MKV, AVI</dt>
+                                <dd>Před přehráním se převedou na MP4.</dd>
+                            </div>
+                            <div>
+                                <dt>Velikost</dt>
+                                <dd>Nejvýše 2&nbsp;GB na jedno video.</dd>
+                            </div>
+                        </dl>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer on-dark">
+    <div class="container container--wide">
+        <div class="site-footer__grid">
+            <div class="site-footer__brand">
+                <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="36" height="36">Video Review</a>
+                <p>Společný rozbor videozáznamů v reálném čase. Pro sport, trénink i hry.</p>
+            </div>
+            <nav aria-labelledby="paticka-stranky">
+                <h2 id="paticka-stranky">Stránky</h2>
+                <ul>
+                    <li><a href="index.html">Úvod</a></li>
+                    <li><a href="nahrani.html">Nahrát video</a></li>
+                    <li><a href="mistnost.html">Ukázka místnosti</a></li>
+                    <li><a href="cenik.html">Ceník</a></li>
+                </ul>
+            </nav>
+            <nav aria-labelledby="paticka-info">
+                <h2 id="paticka-info">Informace</h2>
+                <ul>
+                    <li><a href="#">Smluvní podmínky</a></li>
+                    <li><a href="#">Ochrana soukromí</a></li>
+                    <li><a href="#">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+        <p class="site-footer__legal">© 2026 Video Review. Semestrální práce z předmětu Frontend webové aplikace.</p>
+    </div>
+</footer>
+</body>
+</html>

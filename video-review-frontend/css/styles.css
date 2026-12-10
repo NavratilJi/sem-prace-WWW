@@ -1,0 +1,642 @@
+/* ==========================================================================
+   Video Review – sdílený základ
+   Obsah: 1. Proměnné  2. Reset a typografie  3. Pomocné třídy
+          4. Hlavička a navigace  5. Tlačítka  6. Formuláře  7. Patička
+   Breakpointy (mobile first): 640 px, 960 px, 1280 px
+   ========================================================================== */
+
+/* 0. Písmo --------------------------------------------------------------- */
+/* Archivo (licence SIL OFL, viz fonts/LICENSE.txt), variabilní: šířka 62–125 %, tloušťka 100–900.
+   Soubory jsou součástí projektu, stránky se proto bez internetu zobrazí stejně. */
+@font-face {
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+    src: url("../fonts/archivo-latin-ext-wdth-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+    src: url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 1. Proměnné ------------------------------------------------------------ */
+:root {
+    --pitch: #0d4f3c;
+    --pitch-deep: #082f23;
+    --pitch-light: #1b6b52;
+    --paper: #e9edef;
+    --white: #ffffff;
+    --ink: #10151a;
+    --slate: #4f5964;
+    --line: #c5cdd3;
+    --marker: #e4202f;
+    --highlighter: #ffd84d;
+    --on-dark: #f7f8f5;
+    --on-dark-muted: #b9ccc3;
+
+    --font: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+
+    --radius: 0.5rem;
+    --header-h: 4rem;
+
+    --fs-hero: 3.25rem;
+    --fs-h1: 2.75rem;
+    --fs-h2: 2.25rem;
+    --fs-h3: 1.5rem;
+    --fs-lead: 1.1875rem;
+    --section-y: 3.5rem;
+    --gutter: 1.25rem;
+}
+
+@media screen and (min-width: 640px) {
+    :root {
+        --fs-hero: 4.5rem;
+        --fs-h1: 3.5rem;
+        --fs-h2: 2.75rem;
+        --fs-h3: 1.625rem;
+        --fs-lead: 1.3125rem;
+        --section-y: 4.5rem;
+        --gutter: 2rem;
+    }
+}
+
+@media screen and (min-width: 960px) {
+    :root {
+        --fs-hero: 5rem;
+        --fs-h1: 4.5rem;
+        --fs-h2: 3.5rem;
+        --section-y: 6rem;
+    }
+}
+
+@media screen and (min-width: 1280px) {
+    :root {
+        --fs-hero: 5.75rem;
+        --fs-h1: 5rem;
+        --fs-h2: 4rem;
+        --gutter: 2.5rem;
+        --section-y: 7rem;
+    }
+}
+
+/* 2. Reset a typografie -------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset,
+blockquote {
+    margin: 0;
+}
+
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+
+fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font);
+    font-stretch: 62%;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: 0.005em;
+}
+
+h1 {
+    font-size: var(--fs-h1);
+}
+
+h2 {
+    font-size: var(--fs-h2);
+}
+
+h3 {
+    font-size: var(--fs-h3);
+    font-stretch: 75%;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+a {
+    color: inherit;
+}
+
+p {
+    max-width: 62ch;
+}
+
+.lead {
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+}
+
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+    outline-color: var(--highlighter);
+}
+
+/* 3. Pomocné třídy ------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.container--wide {
+    max-width: 84rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip: rect(0 0 0 0);
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: var(--highlighter);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.section {
+    padding: var(--section-y) 0;
+}
+
+.section--paper {
+    background: var(--paper);
+}
+
+.section--white {
+    background: var(--white);
+}
+
+.section--pitch {
+    background: var(--pitch);
+    color: var(--on-dark);
+}
+
+.section--ink {
+    background: var(--ink);
+    color: var(--on-dark);
+}
+
+.page-head {
+    margin-bottom: 2rem;
+}
+
+.page-head .lead {
+    margin-top: 1rem;
+    color: var(--slate);
+}
+
+@media screen and (min-width: 960px) {
+    .page-head {
+        margin-bottom: 3rem;
+    }
+}
+
+/* 4. Hlavička a navigace ------------------------------------------------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--pitch-deep);
+    color: var(--on-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-h);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    font-size: 1.625rem;
+    font-stretch: 62%;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.menu-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    opacity: 0;
+}
+
+.menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.menu-toggle:focus-visible + .menu-button {
+    outline: 3px solid var(--highlighter);
+    outline-offset: 3px;
+}
+
+.menu-button__bars,
+.menu-button__bars::before,
+.menu-button__bars::after {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: currentColor;
+    content: "";
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.menu-button__bars {
+    position: relative;
+}
+
+.menu-button__bars::before {
+    position: absolute;
+    top: -6px;
+    left: 0;
+}
+
+.menu-button__bars::after {
+    position: absolute;
+    top: 6px;
+    left: 0;
+}
+
+.menu-toggle:checked + .menu-button .menu-button__bars {
+    background: transparent;
+}
+
+.menu-toggle:checked + .menu-button .menu-button__bars::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.menu-toggle:checked + .menu-button .menu-button__bars::after {
+    top: 0;
+    transform: rotate(-45deg);
+}
+
+.site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    padding: 0.25rem var(--gutter) 1.25rem;
+    background: var(--pitch-deep);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-toggle:checked ~ .site-nav {
+    display: block;
+}
+
+.site-nav a {
+    display: block;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--on-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    color: var(--highlighter);
+}
+
+.site-nav a[aria-current="page"] {
+    color: var(--highlighter);
+}
+
+@media screen and (min-width: 640px) {
+    .brand {
+        font-size: 1.75rem;
+    }
+}
+
+@media screen and (min-width: 960px) {
+    .menu-button {
+        display: none;
+    }
+
+    .site-nav {
+        position: static;
+        display: block;
+        padding: 0;
+        background: none;
+        border: 0;
+    }
+
+    .site-nav ul {
+        display: flex;
+        gap: 0.25rem;
+    }
+
+    .site-nav a {
+        position: relative;
+        padding: 0.5rem 1rem;
+        border: 0;
+    }
+
+    .site-nav a[aria-current="page"]::after {
+        position: absolute;
+        right: 1rem;
+        bottom: 0;
+        left: 1rem;
+        height: 3px;
+        background: var(--highlighter);
+        content: "";
+    }
+}
+
+/* 5. Tlačítka ------------------------------------------------------------ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.7rem 1.5rem;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+    background: var(--pitch);
+    border-color: var(--pitch);
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--ink);
+}
+
+.btn--ghost:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+}
+
+.btn--small {
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.9375rem;
+}
+
+.on-dark .btn {
+    background: var(--highlighter);
+    border-color: var(--highlighter);
+    color: var(--ink);
+}
+
+.on-dark .btn:hover {
+    background: var(--white);
+    border-color: var(--white);
+}
+
+.on-dark .btn--ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.6);
+    color: var(--on-dark);
+}
+
+.on-dark .btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--white);
+    color: var(--white);
+}
+
+/* 6. Formuláře ----------------------------------------------------------- */
+.field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+}
+
+.field label,
+.field legend,
+.label {
+    font-weight: 700;
+}
+
+.hint {
+    color: var(--slate);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.input,
+.select,
+.textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.65rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+}
+
+.textarea {
+    resize: vertical;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+    border-color: var(--slate);
+}
+
+/* 7. Patička ------------------------------------------------------------- */
+.site-footer {
+    padding: 3rem 0 2rem;
+    background: var(--pitch-deep);
+    color: var(--on-dark-muted);
+}
+
+.site-footer__grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.site-footer h2 {
+    margin-bottom: 0.75rem;
+    color: var(--white);
+    font-size: 1.375rem;
+    font-stretch: 75%;
+    line-height: 1.1;
+}
+
+.site-footer li + li {
+    margin-top: 0.4rem;
+}
+
+.site-footer a {
+    color: var(--on-dark);
+}
+
+.site-footer a:hover {
+    color: var(--highlighter);
+}
+
+.site-footer__brand p {
+    margin-top: 0.75rem;
+}
+
+.site-footer__legal {
+    max-width: none;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.875rem;
+}
+
+@media screen and (min-width: 640px) {
+    .site-footer__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer__brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media screen and (min-width: 960px) {
+    .site-footer__grid {
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .site-footer__brand {
+        grid-column: auto;
+    }
+}
+
+@media screen and (min-width: 1280px) {
+    .site-footer {
+        padding: 4rem 0 2.5rem;
+    }
+
+    .site-footer__grid {
+        gap: 5rem;
+    }
+}
+
+/* Omezení pohybu ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
