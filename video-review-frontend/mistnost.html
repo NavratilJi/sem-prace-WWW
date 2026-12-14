@@ -5,208 +5,129 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ukázka místnosti – Video Review</title>
     <meta name="description" content="Revizní místnost: společné přehrávání videa, kreslení do obrazu a poznámky ke konkrétní vteřině. Ukázka rozhraní aplikace Video Review.">
-    <meta name="theme-color" content="#082f23">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/room.css">
 </head>
 <body>
-<a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 
-<header class="site-header on-dark">
-    <div class="container container--wide site-header__inner">
-        <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="36" height="36">Video Review</a>
-        <input type="checkbox" id="menu-toggle" class="menu-toggle">
-        <label for="menu-toggle" class="menu-button"><span class="visually-hidden">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></label>
-        <nav class="site-nav" aria-label="Hlavní navigace">
+<header class="top">
+    <div class="container">
+        <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="32" height="32"> Video Review</a>
+        <nav>
             <ul>
                 <li><a href="index.html">Úvod</a></li>
                 <li><a href="nahrani.html">Nahrát video</a></li>
-                <li><a href="mistnost.html" aria-current="page">Ukázka místnosti</a></li>
+                <li><a href="mistnost.html" class="active">Ukázka místnosti</a></li>
                 <li><a href="cenik.html">Ceník</a></li>
             </ul>
         </nav>
     </div>
 </header>
 
-<main id="obsah">
-    <section class="section section--paper room" aria-labelledby="room-title">
+<main>
+    <section class="grey">
         <div class="container">
-            <header class="room__head">
-                <div>
-                    <h1 id="room-title">Finále, 2. poločas</h1>
-                    <p class="room__meta">Nahrál Tomáš, <time datetime="2026-12-09">9. 12. 2026</time></p>
-                </div>
-                <ul class="people" aria-label="Právě sledují">
-                    <li><span class="avatar" aria-hidden="true">A</span>Anna</li>
-                    <li><span class="avatar avatar--slate" aria-hidden="true">T</span>Tomáš</li>
-                    <li><span class="avatar avatar--ink" aria-hidden="true">E</span>Eva</li>
-                    <li class="people__more">a 2 další</li>
-                </ul>
-                <button class="btn btn--small room__copy" type="button">Kopírovat odkaz</button>
-            </header>
+            <h1>Finále, 2. poločas</h1>
+            <p>Nahrál Tomáš, <time datetime="2026-12-09">9. 12. 2026</time>. Právě sledují: Anna, Tomáš, Eva a 2 další.</p>
+            <button class="button" type="button">Kopírovat odkaz</button>
 
-            <div class="room__layout">
-                <div class="stage on-dark">
-                    <figure class="player">
-                        <img src="images/frame-wide.svg" width="1600" height="900" alt="Zastavený záběr z fotbalového zápasu s hráči obou týmů rozestavěnými po hřišti.">
-                        <svg class="player__marks" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M1060.3 442.0 L1065.6 446.9 L1070.1 452.3 L1074.0 458.0 L1077.6 463.8 L1081.0 470.0 L1084.0 476.4 L1086.3 483.4 L1087.2 490.6 L1086.2 497.9 L1083.2 504.7 L1078.4 510.7 L1072.4 515.7 L1065.8 519.7 L1059.1 523.0 L1052.7 526.2 L1046.6 529.3 L1040.3 532.6 L1033.7 535.6 L1026.5 538.1 L1018.8 539.4 L1011.0 539.4 L1003.2 538.1 L995.9 535.6 L989.0 532.4 L982.5 528.6 L976.4 524.3 L970.9 519.5 L966.1 514.0 L962.5 507.9 L960.4 501.3 L959.9 494.5 L960.7 487.9 L962.3 481.6 L964.2 475.5 L965.9 469.6 L967.5 463.6 L969.2 457.3 L971.6 450.9 L975.1 444.6 L980.1 439.1 L986.5 434.9 L993.9 432.1 L1001.8 430.9 L1009.7 430.8 L1017.3 431.5 L1024.6 432.5 L1031.7 433.9 L1038.6 435.5 L1045.4 437.7 L1051.7 440.7 L1057.4 444.6 L1062.4 449.1 L1066.6 454.2 L1070.3 459.5 L1073.7 465.0 L1076.9 470.6" stroke="#E4202F" stroke-width="8"/>
-<path d="M1086 426Q1160 350 1252 300" stroke="#E4202F" stroke-width="8"/>
-<path d="M1228.8 332.6L1252 300L1212.0 301.8" stroke="#E4202F" stroke-width="8"/>
-<path d="M952 280Q1050 222 1186 214" stroke="#FFD84D" stroke-width="7" stroke-dasharray="16 14"/>
-<path d="M1156.4 230.7L1186 214L1154.6 200.9" stroke="#FFD84D" stroke-width="7"/>
-<path d="M926 640Q1020 646 1168 604" stroke="#FFD84D" stroke-width="7" stroke-dasharray="16 14"/>
-<path d="M1142.7 626.7L1168 604L1134.5 598.0" stroke="#FFD84D" stroke-width="7"/>
-</g>
-                        </svg>
-                        <span class="player__time">12:41.3</span>
-                        <span class="player__status">Tomáš kreslí</span>
-                        <figcaption class="visually-hidden">Snímek ve 12:41.3 s kresbami, které přidal Tomáš.</figcaption>
-                    </figure>
+            <div class="room">
+                <div class="player">
+                    <img src="images/hero-wide.svg" width="1600" height="900" alt="Zastavený záběr z fotbalového zápasu s kresbami, které přidal Tomáš.">
 
                     <div class="controls">
-                        <div class="timeline">
-                            <label class="visually-hidden" for="seek">Pozice ve videu</label>
-                            <input class="seek" type="range" id="seek" min="0" max="2700" step="0.1" value="761.3">
-                            <ol class="markers" aria-label="Poznámky a kresby na časové ose">
-                                <li style="--pos: 7.1%"><a href="#poznamka-1"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.5 1.5L14.5 4.5L6 13L3 10Z"/><path fill="currentColor" fill-opacity="0.55" d="M3 10L6 13L1.5 14.5Z"/></svg><span class="visually-hidden">Poznámka ve 3:12</span></a></li>
-                                <li class="markers__drawing" style="--pos: 28.2%"><a href="#poznamka-2"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.5 1.5L14.5 4.5L6 13L3 10Z"/><path fill="currentColor" fill-opacity="0.55" d="M3 10L6 13L1.5 14.5Z"/></svg><span class="visually-hidden">Kresba ve 12:41</span></a></li>
-                                <li style="--pos: 31.6%"><a href="#poznamka-3"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.5 1.5L14.5 4.5L6 13L3 10Z"/><path fill="currentColor" fill-opacity="0.55" d="M3 10L6 13L1.5 14.5Z"/></svg><span class="visually-hidden">Poznámka ve 14:12</span></a></li>
-                                <li style="--pos: 53.5%"><a href="#poznamka-4"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.5 1.5L14.5 4.5L6 13L3 10Z"/><path fill="currentColor" fill-opacity="0.55" d="M3 10L6 13L1.5 14.5Z"/></svg><span class="visually-hidden">Poznámka ve 24:05</span></a></li>
-                            </ol>
-                        </div>
+                        <label for="seek">Pozice ve videu</label>
+                        <input type="range" id="seek" min="0" max="2700" step="0.1" value="761.3">
+                        <ul class="markers">
+                            <li style="left: 7.1%"><a href="#poznamka-1" title="Poznámka ve 3:12">✎</a></li>
+                            <li style="left: 28.2%"><a class="drawing" href="#poznamka-2" title="Kresba ve 12:41">✎</a></li>
+                            <li style="left: 31.6%"><a href="#poznamka-3" title="Poznámka ve 14:12">✎</a></li>
+                            <li style="left: 53.5%"><a href="#poznamka-4" title="Poznámka ve 24:05">✎</a></li>
+                        </ul>
 
-                        <div class="controls__row" role="group" aria-label="Ovládání přehrávání">
-                            <button class="ctl ctl--play" type="button" aria-label="Přehrát">
-                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>
-                            </button>
-                            <button class="ctl" type="button" aria-label="Zpět o jeden snímek">
-                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h2.2v14H6zM20 5v14L9.5 12z"/></svg>
-                            </button>
-                            <button class="ctl" type="button" aria-label="Vpřed o jeden snímek">
-                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.8 5H18v14h-2.2zM4 5v14l10.5-7z"/></svg>
-                            </button>
-                            <p class="controls__time"><time datetime="PT12M41.3S">12:41.3</time> / <time datetime="PT45M">45:00.0</time></p>
-                            <div class="controls__right">
-                                <label class="visually-hidden" for="rate">Rychlost přehrávání</label>
-                                <select class="select select--small" id="rate" name="rate">
-                                    <option value="0.25">0,25×</option>
-                                    <option value="0.5">0,5×</option>
-                                    <option value="1" selected>1×</option>
-                                    <option value="1.5">1,5×</option>
-                                    <option value="2">2×</option>
-                                </select>
-                                <button class="ctl" type="button" aria-label="Ztlumit zvuk">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M16 9a4 4 0 0 1 0 6"/></svg>
-                                </button>
-                            </div>
-                        </div>
+                        <p>
+                            <button type="button">Přehrát</button>
+                            <button type="button">Snímek zpět</button>
+                            <button type="button">Snímek vpřed</button>
+                            <time datetime="PT12M41.3S">12:41.3</time> / <time datetime="PT45M">45:00.0</time>
+                        </p>
 
-                        <div class="tools" role="group" aria-label="Nástroje kreslení">
-                            <button class="tool" type="button" aria-pressed="true">Kreslit</button>
-                            <div class="tools__colors" role="radiogroup" aria-labelledby="colors-label">
-                                <span class="tools__label" id="colors-label">Barva fixy</span>
-                                <input class="visually-hidden" type="radio" name="colour" id="c-red" value="red" checked>
-                                <label class="swatch" for="c-red" style="--c: #e4202f"><span class="visually-hidden">Červená</span></label>
-                                <input class="visually-hidden" type="radio" name="colour" id="c-yellow" value="yellow">
-                                <label class="swatch" for="c-yellow" style="--c: #ffd84d"><span class="visually-hidden">Žlutá</span></label>
-                                <input class="visually-hidden" type="radio" name="colour" id="c-green" value="green">
-                                <label class="swatch" for="c-green" style="--c: #30d158"><span class="visually-hidden">Zelená</span></label>
-                                <input class="visually-hidden" type="radio" name="colour" id="c-blue" value="blue">
-                                <label class="swatch" for="c-blue" style="--c: #0a84ff"><span class="visually-hidden">Modrá</span></label>
-                                <input class="visually-hidden" type="radio" name="colour" id="c-white" value="white">
-                                <label class="swatch" for="c-white" style="--c: #ffffff"><span class="visually-hidden">Bílá</span></label>
-                            </div>
-                            <div class="tools__duration">
-                                <label for="duration">Kresba je vidět</label>
-                                <select class="select select--small" id="duration" name="duration">
-                                    <option value="2">2 s</option>
-                                    <option value="5" selected>5 s</option>
-                                    <option value="10">10 s</option>
-                                    <option value="30">30 s</option>
-                                </select>
-                            </div>
-                            <button class="tool" type="button">Zpět</button>
-                        </div>
-                        <p class="controls__hint">Zkratky: mezerník přehraje nebo zastaví video, čárka a tečka posouvají o snímek, klávesa D zapíná kreslení.</p>
+                        <p>
+                            <label for="rate">Rychlost</label>
+                            <select id="rate" name="rate">
+                                <option value="0.5">0,5×</option>
+                                <option value="1" selected>1×</option>
+                                <option value="2">2×</option>
+                            </select>
+                            <label for="colour">Barva fixy</label>
+                            <select id="colour" name="colour">
+                                <option value="red">Červená</option>
+                                <option value="yellow">Žlutá</option>
+                                <option value="green">Zelená</option>
+                                <option value="blue">Modrá</option>
+                                <option value="white">Bílá</option>
+                            </select>
+                            <label for="duration">Kresba je vidět</label>
+                            <select id="duration" name="duration">
+                                <option value="2">2 s</option>
+                                <option value="5" selected>5 s</option>
+                                <option value="10">10 s</option>
+                                <option value="30">30 s</option>
+                            </select>
+                        </p>
+
+                        <p>
+                            <button type="button">Kreslit</button>
+                            <button type="button">Vrátit poslední kresbu</button>
+                        </p>
                     </div>
                 </div>
 
-                <aside class="notes" aria-labelledby="notes-title">
-                    <h2 id="notes-title">Poznámky</h2>
-                    <form class="notes__form" action="#" method="post">
-                        <div class="field">
-                            <label for="note-text">Poznámka k času 12:41.3</label>
-                            <textarea class="textarea" id="note-text" name="note" rows="3" maxlength="2000" placeholder="Co se stalo v tomto okamžiku?"></textarea>
-                        </div>
-                        <button class="btn" type="submit">Přidat poznámku</button>
+                <aside class="notes">
+                    <h2>Poznámky</h2>
+                    <form action="#" method="post">
+                        <label for="note-text">Poznámka k času 12:41.3</label>
+                        <textarea id="note-text" name="note" rows="3" placeholder="Co se stalo v tomto okamžiku?"></textarea>
+                        <button class="button" type="submit">Přidat poznámku</button>
                     </form>
 
-                    <ol class="notes__list">
-                        <li class="note" id="poznamka-1">
-                            <button class="note__time" type="button"><time datetime="PT3M12.4S">03:12.4</time></button>
-                            <div class="note__body">
-                                <p class="note__author">Anna</p>
-                                <p>Obrana se stahuje příliš pozdě. Všimněte si mezery za stoperem.</p>
-                            </div>
+                    <ol>
+                        <li id="poznamka-1">
+                            <p><strong><time datetime="PT3M12.4S">03:12.4</time></strong> Anna</p>
+                            <p>Obrana se stahuje příliš pozdě. Všimněte si mezery za stoperem.</p>
                         </li>
-                        <li class="note note--drawing" id="poznamka-2">
-                            <button class="note__time" type="button"><time datetime="PT12M41.3S">12:41.3</time></button>
-                            <div class="note__body">
-                                <p class="note__author">Tomáš</p>
-                                <p>Kresba, viditelná 5 s</p>
-                            </div>
+                        <li id="poznamka-2">
+                            <p><strong><time datetime="PT12M41.3S">12:41.3</time></strong> Tomáš</p>
+                            <p>Kresba, viditelná 5 s</p>
                         </li>
-                        <li class="note" id="poznamka-3">
-                            <button class="note__time" type="button"><time datetime="PT14M12.6S">14:12.6</time></button>
-                            <div class="note__body">
-                                <p class="note__author">Eva</p>
-                                <p>Tady měl hráč přihrát doprava. Volný byl na druhé straně.</p>
-                            </div>
+                        <li id="poznamka-3">
+                            <p><strong><time datetime="PT14M12.6S">14:12.6</time></strong> Eva</p>
+                            <p>Tady měl hráč přihrát doprava. Volný byl na druhé straně.</p>
                         </li>
-                        <li class="note" id="poznamka-4">
-                            <button class="note__time" type="button"><time datetime="PT24M5S">24:05.0</time></button>
-                            <div class="note__body">
-                                <p class="note__author">Anna</p>
-                                <p>Standardní situace: všichni vybíhají najednou a nikdo nekryje kraj.</p>
-                            </div>
+                        <li id="poznamka-4">
+                            <p><strong><time datetime="PT24M5S">24:05.0</time></strong> Anna</p>
+                            <p>Standardní situace: všichni vybíhají najednou a nikdo nekryje kraj.</p>
                         </li>
                     </ol>
                 </aside>
             </div>
         </div>
     </section>
+
 </main>
 
-<footer class="site-footer on-dark">
-    <div class="container container--wide">
-        <div class="site-footer__grid">
-            <div class="site-footer__brand">
-                <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="36" height="36">Video Review</a>
-                <p>Společný rozbor videozáznamů v reálném čase. Pro sport, trénink i hry.</p>
-            </div>
-            <nav aria-labelledby="paticka-stranky">
-                <h2 id="paticka-stranky">Stránky</h2>
-                <ul>
-                    <li><a href="index.html">Úvod</a></li>
-                    <li><a href="nahrani.html">Nahrát video</a></li>
-                    <li><a href="mistnost.html">Ukázka místnosti</a></li>
-                    <li><a href="cenik.html">Ceník</a></li>
-                </ul>
-            </nav>
-            <nav aria-labelledby="paticka-info">
-                <h2 id="paticka-info">Informace</h2>
-                <ul>
-                    <li><a href="#">Smluvní podmínky</a></li>
-                    <li><a href="#">Ochrana soukromí</a></li>
-                    <li><a href="#">Kontakt</a></li>
-                </ul>
-            </nav>
-        </div>
-        <p class="site-footer__legal">© 2026 Video Review. Semestrální práce z předmětu Frontend webové aplikace.</p>
+<footer>
+    <div class="container">
+        <ul>
+            <li><a href="index.html">Úvod</a></li>
+            <li><a href="nahrani.html">Nahrát video</a></li>
+            <li><a href="mistnost.html">Ukázka místnosti</a></li>
+            <li><a href="cenik.html">Ceník</a></li>
+        </ul>
+        <p>© 2026 Video Review.</p>
     </div>
 </footer>
+
 </body>
 </html>

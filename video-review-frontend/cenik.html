@@ -5,93 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ceník – Video Review</title>
     <meta name="description" content="Ceník Video Review: předplatná Zdarma, Tým a Klub. Porovnání limitů, odpovědi na časté otázky a možnost zrušit předplatné kdykoli.">
-    <meta name="theme-color" content="#082f23">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/pricing.css">
 </head>
 <body>
-<a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 
-<header class="site-header on-dark">
-    <div class="container container--wide site-header__inner">
-        <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="36" height="36">Video Review</a>
-        <input type="checkbox" id="menu-toggle" class="menu-toggle">
-        <label for="menu-toggle" class="menu-button"><span class="visually-hidden">Menu</span><span class="menu-button__bars" aria-hidden="true"></span></label>
-        <nav class="site-nav" aria-label="Hlavní navigace">
+<header class="top">
+    <div class="container">
+        <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="32" height="32"> Video Review</a>
+        <nav>
             <ul>
                 <li><a href="index.html">Úvod</a></li>
                 <li><a href="nahrani.html">Nahrát video</a></li>
                 <li><a href="mistnost.html">Ukázka místnosti</a></li>
-                <li><a href="cenik.html" aria-current="page">Ceník</a></li>
+                <li><a href="cenik.html" class="active">Ceník</a></li>
             </ul>
         </nav>
     </div>
 </header>
 
-<main id="obsah">
-    <section class="section section--paper" aria-labelledby="cenik-title">
+<main>
+    <section class="grey">
         <div class="container">
-            <header class="page-head">
-                <h1 id="cenik-title">Ceník</h1>
-                <p class="lead">Začněte zdarma. Až bude tým větší, přejdete na vyšší předplatné. Platí se měsíčně a předplatné můžete zrušit kdykoli.</p>
-            </header>
+            <h1>Ceník</h1>
+            <p>Začněte zdarma. Až bude tým větší, přejdete na vyšší předplatné. Platí se měsíčně a předplatné můžete zrušit kdykoli.</p>
 
-            <h2 class="visually-hidden">Typy předplatného</h2>
             <div class="plans">
-                <article class="plan">
-                    <div class="plan__head">
-                        <h3>Zdarma</h3>
-                        <p class="plan__price"><span class="plan__amount">0 Kč</span> <span class="plan__period">navždy</span></p>
-                        <p class="plan__text">Na vyzkoušení a pro malé skupiny kamarádů.</p>
-                    </div>
-                    <ul class="plan__list">
+                <article>
+                    <h2>Zdarma</h2>
+                    <p class="price">0 Kč <small>navždy</small></p>
+                    <p>Na vyzkoušení a pro malé skupiny kamarádů.</p>
+                    <ul>
                         <li>3 aktivní místnosti</li>
                         <li>Videa do 500&nbsp;MB</li>
                         <li>Až 5 diváků v místnosti</li>
                     </ul>
-                    <a class="btn btn--ghost" href="nahrani.html">Začít zdarma</a>
+                    <a class="button" href="nahrani.html">Začít zdarma</a>
                 </article>
 
-                <article class="plan plan--featured on-dark">
-                    <div class="plan__head">
-                        <h3>Tým</h3>
-                        <p class="plan__price"><span class="plan__amount">199 Kč</span> <span class="plan__period">za měsíc</span></p>
-                        <p class="plan__text">Nejčastější volba pro týmy, které rozebírají zápasy pravidelně.</p>
-                    </div>
-                    <ul class="plan__list">
+                <article class="dark">
+                    <h2>Tým</h2>
+                    <p class="price">199 Kč <small>za měsíc</small></p>
+                    <p>Nejčastější volba pro týmy, které rozebírají zápasy pravidelně.</p>
+                    <ul>
                         <li>Neomezeně místností</li>
                         <li>Videa do 2&nbsp;GB</li>
                         <li>Až 25 diváků v místnosti</li>
                         <li>Export poznámek do PDF</li>
                     </ul>
-                    <a class="btn" href="nahrani.html">Vybrat předplatné Tým</a>
+                    <a class="button" href="nahrani.html">Vybrat předplatné Tým</a>
                 </article>
 
-                <article class="plan">
-                    <div class="plan__head">
-                        <h3>Klub</h3>
-                        <p class="plan__price"><span class="plan__amount">790 Kč</span> <span class="plan__period">za měsíc</span></p>
-                        <p class="plan__text">Pro kluby s více týmy a velkým archivem záznamů.</p>
-                    </div>
-                    <ul class="plan__list">
+                <article>
+                    <h2>Klub</h2>
+                    <p class="price">790 Kč <small>za měsíc</small></p>
+                    <p>Pro kluby s více týmy a velkým archivem záznamů.</p>
+                    <ul>
                         <li>Videa do 10&nbsp;GB</li>
                         <li>Až 100 diváků v místnosti</li>
                         <li>Záznamy bez časového omezení</li>
                         <li>Vlastní logo klubu</li>
                     </ul>
-                    <a class="btn btn--ghost" href="nahrani.html">Vybrat předplatné Klub</a>
+                    <a class="button" href="nahrani.html">Vybrat předplatné Klub</a>
                 </article>
             </div>
         </div>
     </section>
 
-    <section class="section section--white" aria-labelledby="porovnani-title">
+    <section>
         <div class="container">
-            <h2 id="porovnani-title">Porovnání předplatných</h2>
-            <div class="table-scroll" role="region" aria-labelledby="porovnani-title" tabindex="0">
-                <table class="compare">
-                    <caption class="visually-hidden">Limity a funkce předplatných Zdarma, Tým a Klub</caption>
+            <h2>Porovnání předplatných</h2>
+            <div class="table-wrap">
+                <table>
+                    <caption>Limity a funkce předplatných Zdarma, Tým a Klub</caption>
                     <thead>
                         <tr>
                             <th scope="col">Funkce</th>
@@ -121,9 +108,9 @@
                         </tr>
                         <tr>
                             <th scope="row">Kreslení a poznámky</th>
-                            <td class="yes">Ano</td>
-                            <td class="yes">Ano</td>
-                            <td class="yes">Ano</td>
+                            <td>Ano</td>
+                            <td>Ano</td>
+                            <td>Ano</td>
                         </tr>
                         <tr>
                             <th scope="row">Uchování záznamu</th>
@@ -133,15 +120,15 @@
                         </tr>
                         <tr>
                             <th scope="row">Export poznámek do PDF</th>
-                            <td class="no">Ne</td>
-                            <td class="yes">Ano</td>
-                            <td class="yes">Ano</td>
+                            <td>Ne</td>
+                            <td>Ano</td>
+                            <td>Ano</td>
                         </tr>
                         <tr>
                             <th scope="row">Vlastní logo klubu</th>
-                            <td class="no">Ne</td>
-                            <td class="no">Ne</td>
-                            <td class="yes">Ano</td>
+                            <td>Ne</td>
+                            <td>Ne</td>
+                            <td>Ano</td>
                         </tr>
                         <tr>
                             <th scope="row">Podpora</th>
@@ -155,58 +142,41 @@
         </div>
     </section>
 
-    <section class="section section--paper" aria-labelledby="faq-title">
-        <div class="container faq">
-            <h2 id="faq-title">Časté otázky</h2>
-            <div class="faq__list">
-                <details>
-                    <summary>Musí se diváci registrovat?</summary>
-                    <p>Ne. Divák otevře odkaz, napíše své jméno a může sledovat video, kreslit i psát poznámky.</p>
-                </details>
-                <details>
-                    <summary>Jaké formáty videa podporujete?</summary>
-                    <p>MP4, WebM, MOV, MKV a AVI. Soubory, které prohlížeče neumějí přehrát, převedeme na MP4.</p>
-                </details>
-                <details>
-                    <summary>Co se stane se záznamem po skončení uchování?</summary>
-                    <p>Místnost se smaže i s poznámkami. Poznámky si můžete předtím exportovat do PDF v předplatných Tým a Klub.</p>
-                </details>
-                <details>
-                    <summary>Mohu předplatné kdykoli zrušit?</summary>
-                    <p>Ano. Předplatné platí do konce zaplaceného měsíce, potom se vrátíte na variantu Zdarma.</p>
-                </details>
-            </div>
+    <section class="grey">
+        <div class="container">
+            <h2>Časté otázky</h2>
+            <details>
+                <summary>Musí se diváci registrovat?</summary>
+                <p>Ne. Divák otevře odkaz, napíše své jméno a může sledovat video, kreslit i psát poznámky.</p>
+            </details>
+            <details>
+                <summary>Jaké formáty videa podporujete?</summary>
+                <p>MP4, WebM, MOV, MKV a AVI. Soubory, které prohlížeče neumějí přehrát, převedeme na MP4.</p>
+            </details>
+            <details>
+                <summary>Co se stane se záznamem po skončení uchování?</summary>
+                <p>Místnost se smaže i s poznámkami. Poznámky si můžete předtím exportovat do PDF v předplatných Tým a Klub.</p>
+            </details>
+            <details>
+                <summary>Mohu předplatné kdykoli zrušit?</summary>
+                <p>Ano. Předplatné platí do konce zaplaceného měsíce, potom se vrátíte na variantu Zdarma.</p>
+            </details>
         </div>
     </section>
+
 </main>
 
-<footer class="site-footer on-dark">
-    <div class="container container--wide">
-        <div class="site-footer__grid">
-            <div class="site-footer__brand">
-                <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="36" height="36">Video Review</a>
-                <p>Společný rozbor videozáznamů v reálném čase. Pro sport, trénink i hry.</p>
-            </div>
-            <nav aria-labelledby="paticka-stranky">
-                <h2 id="paticka-stranky">Stránky</h2>
-                <ul>
-                    <li><a href="index.html">Úvod</a></li>
-                    <li><a href="nahrani.html">Nahrát video</a></li>
-                    <li><a href="mistnost.html">Ukázka místnosti</a></li>
-                    <li><a href="cenik.html">Ceník</a></li>
-                </ul>
-            </nav>
-            <nav aria-labelledby="paticka-info">
-                <h2 id="paticka-info">Informace</h2>
-                <ul>
-                    <li><a href="#">Smluvní podmínky</a></li>
-                    <li><a href="#">Ochrana soukromí</a></li>
-                    <li><a href="#">Kontakt</a></li>
-                </ul>
-            </nav>
-        </div>
-        <p class="site-footer__legal">© 2026 Video Review. Semestrální práce z předmětu Frontend webové aplikace.</p>
+<footer>
+    <div class="container">
+        <ul>
+            <li><a href="index.html">Úvod</a></li>
+            <li><a href="nahrani.html">Nahrát video</a></li>
+            <li><a href="mistnost.html">Ukázka místnosti</a></li>
+            <li><a href="cenik.html">Ceník</a></li>
+        </ul>
+        <p>© 2026 Video Review.</p>
     </div>
 </footer>
+
 </body>
 </html>
